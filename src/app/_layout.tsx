@@ -1,18 +1,31 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import '@/global.css';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-SplashScreen.preventAutoHideAsync();
+import { COLORS } from '@/constants/colors';
+import { AccountProvider } from '@/context/AccountContext';
+import { CatalogueProvider } from '@/context/CatalogueContext';
+import { VendorSignupProvider } from '@/context/VendorSignupContext';
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <SafeAreaProvider>
+      <VendorSignupProvider>
+        <CatalogueProvider>
+          <AccountProvider>
+            <StatusBar style="dark" />
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: COLORS.cream },
+                animation: 'slide_from_right',
+              }}
+            />
+          </AccountProvider>
+        </CatalogueProvider>
+      </VendorSignupProvider>
+    </SafeAreaProvider>
   );
 }

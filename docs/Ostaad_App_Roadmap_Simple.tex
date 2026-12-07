@@ -1,0 +1,184 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[a4paper,margin=1.5cm,top=1.7cm,bottom=1.55cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+
+% --- Ostaad Minimalist Palette ---
+\definecolor{OstaadSlate}{HTML}{1E3246}
+\definecolor{OstaadAccent}{HTML}{A87545}
+\definecolor{OstaadInk}{HTML}{2B2A28}
+\definecolor{OstaadMuted}{HTML}{6B6862}
+\definecolor{OstaadLine}{HTML}{E3DDD5}
+\definecolor{OstaadSoft}{HTML}{FAF7F4}
+
+% Priority Colors
+\definecolor{P0Text}{HTML}{991B1B}
+\definecolor{P0Bg}{HTML}{FEE2E2}
+\definecolor{P1Text}{HTML}{9A3412}
+\definecolor{P1Bg}{HTML}{FFEDD5}
+\definecolor{P2Text}{HTML}{1E40AF}
+\definecolor{P2Bg}{HTML}{DBEAFE}
+\definecolor{P3Text}{HTML}{475569}
+\definecolor{P3Bg}{HTML}{F1F5F9}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{19pt}
+\renewcommand{\arraystretch}{1.28}
+
+% --- Clean Running Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{OstaadLine}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\fontsize{8}{10}\selectfont\color{OstaadMuted}\textbf{OSTAAD} \textbar{} App Feature \& Priority Plan}
+\fancyhead[R]{\fontsize{8}{10}\selectfont\color{OstaadMuted}Executive Overview}
+\fancyfoot[L]{\fontsize{8}{10}\selectfont\color{OstaadMuted}One Shared Platform: Website + Android App}
+\fancyfoot[R]{\fontsize{8}{10}\selectfont\color{OstaadMuted}Page \thepage\ of 2}
+
+% --- Helpers ---
+\newcommand{\pbadge}[3]{%
+  \colorbox{#1}{\parbox[c][1.3em][c]{2.2em}{\centering\fontsize{7.5}{9}\selectfont\bfseries\color{#2}#3}}%
+}
+\newcommand{\pzero}{\pbadge{P0Bg}{P0Text}{P0}}
+\newcommand{\pone}{\pbadge{P1Bg}{P1Text}{P1}}
+\newcommand{\ptwo}{\pbadge{P2Bg}{P2Text}{P2}}
+\newcommand{\pthree}{\pbadge{P3Bg}{P3Text}{P3}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\sectiontitle}[1]{%
+  \vspace{6pt}
+  {\fontsize{11.5}{14}\selectfont\bfseries\color{OstaadSlate}#1}\\[-4pt]
+  {\color{OstaadAccent}\rule{2.2cm}{1.2pt}}{\color{OstaadLine}\rule{\dimexpr\textwidth-2.2cm\relax}{0.4pt}}
+  \vspace{2pt}
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% --- Minimalist Header Banner ---
+\noindent\colorbox{OstaadSlate}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{8pt}
+    \hspace{6pt}{\fontsize{8.5}{11}\selectfont\bfseries\color{OstaadAccent}OSTAAD PLATFORM}\\[3pt]
+    \hspace{6pt}{\fontsize{18}{22}\selectfont\bfseries\color{white}Android App — Feature \& Priority Roadmap}\\[4pt]
+    \hspace{6pt}{\fontsize{9.5}{13}\selectfont\color[HTML]{D7E0E8}A simple, non-technical summary of what we are building, in what order, and why.}
+    \vspace{8pt}
+  }%
+}
+
+\vspace{7pt}
+
+% --- Core Architecture in Plain English ---
+\noindent\colorbox{OstaadSoft}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{3pt}
+    \hspace{4pt}{\fontsize{9.5}{12}\selectfont\bfseries\color{OstaadSlate}How It Works (Big Picture):}
+    {\fontsize{9}{13}\selectfont\color{OstaadInk}
+    Our existing Website and the new Android App will share \textbf{one central brain and database}. Vendors, products, prices, and customer quotes stay 100\% synced everywhere—only the screen design is tailored for mobile phones.}
+    \vspace{3pt}
+  }%
+}
+
+\sectiontitle{Priority Legend}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\pzero & \textbf{Must-Have (Pilot Launch):} Core features required before any vendor can test and use the Android app. \\
+\pone  & \textbf{High Priority (Full Release):} Essential features to open the marketplace, manage operations, and go live on Play Store. \\
+\ptwo  & \textbf{Medium Priority (Scale):} Analytics, automated reports, and efficiency tools added after the core flow runs smoothly. \\
+\pthree & \textbf{Later (Future):} Extra enhancements (such as iOS expansion) that do not delay the Android launch. \\
+\end{tabularx}
+
+\sectiontitle{What Features We Will Implement — Priority Wise}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}c l Y@{}}
+\toprule
+\textbf{\color{OstaadSlate}Priority} & \textbf{\color{OstaadSlate}Feature Area} & \textbf{\color{OstaadSlate}What Users \& Business Get (Plain Summary)} \\
+\midrule
+\pzero & \textbf{Shared Foundation} & Connect the Website and Android App to the same database and login system so data is never duplicated. \\
+\pzero & \textbf{Fast Vendor Onboarding} & Vendors sign in via Google, verify phone via OTP, take a quick shop selfie, and auto-capture shop GPS \& PIN code. \\
+\pzero & \textbf{Easy Product Selection} & Vendors pick the brands and materials they sell from a ready-made master list with search and checkboxes (no manual typing). \\
+\pzero & \textbf{Price Update Flow} & Vendors receive simple price-update requests for their products and enter rate, GST, delivery fee, and min order quantity. \\
+\pzero & \textbf{Pilot Testing \& Safety} & Test onboarding, camera, GPS, and pricing on real Android phones, plus secure backups and separate test vs.\ real data. \\
+\midrule
+\pone  & \textbf{Vendor Catalog Extras} & Vendors can turn items on/off anytime, view product photos, and manage availability from their mobile screen. \\
+\pone  & \textbf{Scheduled Reminders} & Automatic daily/periodic price reminders via push notifications, unusual-rate alerts, and bulk-quantity pricing. \\
+\pone  & \textbf{Vendor Directory} & Build a clean, verified West Bengal supplier directory from trade associations and licensed business listings. \\
+\pone  & \textbf{Smart Shop Matching} & Automatically match newly signed-up app vendors to directory records (holding unsure matches for manual review). \\
+\pone  & \textbf{Customer Quotes} & Customers send real material inquiries; matched nearby vendors submit competing quotes for customers to compare. \\
+\pone  & \textbf{Admin Control Desk} & One dashboard for the Ostaad team to approve shops, edit catalog/prices, track inquiries, and monitor alerts. \\
+\pone  & \textbf{Play Store Release} & Privacy policy, user data controls, app signing, and closed beta rollout on Google Play Store. \\
+\midrule
+\ptwo  & \textbf{Growth \& Analytics} & Vendor response-rate tracking, conversion metrics, stale-price alerts, district reports, and safe staged rollouts. \\
+\pthree & \textbf{Future Expansion} & Follow-on platforms (iOS app) and advanced add-ons once Android operations are stable. \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+\sectiontitle{Sequential Delivery Plan — Phase by Phase}
+
+{\fontsize{9}{12}\selectfont\color{OstaadMuted}Work is organised into 9 sequential phases so each step builds cleanly on the previous one.}
+\vspace{3pt}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}L{2.25cm} L{2.85cm} Y L{3.9cm}@{}}
+\toprule
+\textbf{\color{OstaadSlate}Phase} & \textbf{\color{OstaadSlate}Priority} & \textbf{\color{OstaadSlate}Key Features Built in This Phase} & \textbf{\color{OstaadSlate}Done When\dots} \\
+\midrule
+\textbf{Phase 0}\newline\scriptsize\color{OstaadMuted}Foundation & \pzero\hspace{2pt}\pone & Link website \& Android app to one shared backend/database (\textbf{P0}); set up testing, backups, and automated app builds (\textbf{P1}). & Both website and mobile app run smoothly on one shared backend. \\
+\addlinespace[4pt]
+\textbf{Phase 1}\newline\scriptsize\color{OstaadMuted}Vendor Sign-Up & \pzero\hspace{2pt}\pone & 1-tap Google login, phone OTP verification, shopkeeper selfie, GPS \& PIN capture (\textbf{P0}); consent screen \& manual review flag (\textbf{P1}). & A test shopkeeper finishes sign-up in under 2 minutes with photo \& GPS saved. \\
+\addlinespace[4pt]
+\textbf{Phase 2}\newline\scriptsize\color{OstaadMuted}Product List & \pzero\hspace{2pt}\pone & Master category/brand catalog with search \& multi-select ticks (\textbf{P0}); stock toggles, product photos \& admin catalog edits (\textbf{P1}). & Vendors select what they sell and items appear live on their profile. \\
+\addlinespace[4pt]
+\textbf{Phase 3}\newline\scriptsize\color{OstaadMuted}Vendor Pricing & \pzero\hspace{2pt}\pone\hspace{2pt}\ptwo & Transparent price-update screen with rate, GST, delivery \& history (\textbf{P0}); scheduled push reminders \& alerts (\textbf{P1}); analytics (\textbf{P2}). & Vendor submits a price and it updates cleanly with full history. \\
+\addlinespace[4pt]
+\textbf{Phase 4}\newline\scriptsize\color{OstaadMuted}Shop Directory & \pone\hspace{2pt}\ptwo & Collect clean West Bengal supplier data from approved trade/map sources (\textbf{P1}); sort by district/PIN \& auto-refresh (\textbf{P2}). & A clean, searchable directory of Bengal suppliers is ready. \\
+\addlinespace[4pt]
+\textbf{Phase 5}\newline\scriptsize\color{OstaadMuted}Shop Matching & \pone\hspace{2pt}\ptwo & Match app vendors to directory shops via PIN, phone \& name (\textbf{P1}); admin duplicate \& mismatch review tools (\textbf{P2}). & Registered shops link cleanly to directory records without mix-ups. \\
+\addlinespace[4pt]
+\textbf{Phase 6}\newline\scriptsize\color{OstaadMuted}Customer Quotes & \pzero\hspace{2pt}\pone\hspace{2pt}\ptwo & Separate test vs.\ real orders (\textbf{P0}); real customer material inquiries \& side-by-side quote comparison (\textbf{P1}); conversion stats (\textbf{P2}). & Real customer requests reach eligible vendors and quotes return cleanly. \\
+\addlinespace[4pt]
+\textbf{Phase 7}\newline\scriptsize\color{OstaadMuted}Admin Panel & \pone\hspace{2pt}\ptwo & Central team controls for vendors, products, pricing, inquiries \& alerts (\textbf{P1}); automated daily \& stale-price reports (\textbf{P2}). & Ostaad team manages daily operations without technical help. \\
+\addlinespace[4pt]
+\textbf{Phase 8}\newline\scriptsize\color{OstaadMuted}Launch & \pzero\hspace{2pt}\pone\hspace{2pt}\ptwo & Real-phone testing, permissions \& database recovery checks (\textbf{P0}); Play Store compliance \& beta release (\textbf{P1}); staged rollout (\textbf{P2}). & App passes pilot checks and is published on Google Play Store. \\
+\bottomrule
+\end{tabularx}
+
+\vspace{8pt}
+
+% --- Crisp First Pilot Milestone Box ---
+\noindent\colorbox{OstaadSoft}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{5pt}
+    \hspace{4pt}{\fontsize{10}{13}\selectfont\bfseries\color{OstaadSlate}First Pilot Launch Scope (Fastest Path to Real Users)}
+    \begin{itemize}[leftmargin=16pt,itemsep=2pt,topsep=3pt,parsep=0pt]
+      \fontsize{9}{12.5}\selectfont\color{OstaadInk}
+      \item \textbf{Step 1:} Vendor signs in with Google, verifies phone, and captures shop selfie + GPS location.
+      \item \textbf{Step 2:} Vendor ticks their categories, brands, and products from the master catalog.
+      \item \textbf{Step 3:} Vendor receives a price-update request and submits unit price, quantity, delivery, and GST details.
+      \item \textbf{Step 4:} Ostaad Admin reviews the vendor, verifies products/prices, and tests internally via Google Play.
+    \end{itemize}
+    \vspace{2pt}
+    \hspace{4pt}{\fontsize{8.5}{11}\selectfont\color{OstaadMuted}\textit{Note: Large-scale Bengal directory import, full customer marketplace matching, and deeper analytics roll out right after this core pilot works smoothly.}}
+    \vspace{4pt}
+  }%
+}
+
+\end{document}
